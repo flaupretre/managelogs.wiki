@@ -73,29 +73,29 @@ purge engine.
 
 ---- Global options (these options apply to the whole managelogs process) : 
 
-* **-h**|**--help**
+* **-h|--help**
 
     Display the list of available options and exit
 
-* **-V**|**--version**
+* **-V|--version**
 
     Display current version and exit
 
-* **-u**|**--user _&lt;id&gt;_**
+* **-u|--user _&lt;id&gt;_**
 
     Run with this user/group ID (usable only when the program is started by _root_).  
 
     _&lt;id&gt;_ = _&lt;uid&gt;[:&lt;gid&gt;]_, where _&lt;uid&gt;_ and _&lt;gid&gt;_ are user/group names or numeric ids.
 
-* **-I**|**--stats**
+* **-I|--stats**
 
       Display internal statistics before exiting (used for troubleshooting, debugging, or performance tests)
 
-* **-R**|**--refresh-only**
+* **-R|--refresh-only**
 
       Just refresh/purge log files and exit
 
-* **-i**|**--input &lt;path&gt;**
+* **-i|--input &lt;path&gt;**
 
     Read data from _&lt;path&gt;_ instead of standard input.
 
@@ -103,11 +103,11 @@ purge engine.
 
 ---- Log manager options (apply to the next _&lt;base-path&gt;_ only) : 
 
-* **-v**|**--verbose**
+* **-v|--verbose**
 
     Increment debug level (can be set more than once).
 
-* **-d**|**--debug _&lt;path&gt;_**
+* **-d|--debug _&lt;path&gt;_**
 
     Write debug messages to _&lt;path&gt;_.
 
@@ -116,7 +116,7 @@ purge engine.
 
     Default : debug messages go to _stderr_.
 
-* **-c**|**--compress _&lt;comp&gt;[:&lt;level&gt;]_**
+* **-c|--compress _&lt;comp&gt;[:&lt;level&gt;]_**
 
     Activate compression and append the corresponding suffix to the log file names.
 
@@ -126,7 +126,7 @@ purge engine.
 
     Default compression level: best
 
-* **-s**|**--size _&lt;size&gt;_**
+* **-s|--size _&lt;size&gt;_**
 
     Sets the log file size at which rotation occurs.
 
@@ -152,7 +152,7 @@ purge engine.
 
     Argument: same format as for '--rotate-delay'
 
-* **-S**|**--global-size _&lt;size&gt;_**
+* **-S|--global-size _&lt;size&gt;_**
 
     Sets the maximum size that the managed log files (active +
     backup) can take on disk. As soon as this size is exceeded, a purge occurs
@@ -164,7 +164,7 @@ purge engine.
 
     Default : no global limit
 
-* **-m**|**--mode _&lt;mode&gt;_**
+* **-m|--mode _&lt;mode&gt;_**
 
     File permissions to apply to newly-created log files.
 
@@ -173,49 +173,49 @@ purge engine.
 
     Default mode: 644
 
-* **-k**|**--keep _&lt;n&gt;_**
+* **-k|--keep _&lt;n&gt;_**
 
     Keep only _&lt;n&gt;_ log files (the active one + _&lt;n-1&gt;_ backups).
 
     This option is an alternative to the '--global-size' option, but can also
     be used in conjunction, especially if you send signals to trigger rotations before the size limit is reached.
 
-* **-P**|**--log-path _&lt;path&gt;_**
+* **-P|--log-path _&lt;path&gt;_**
 
     Use _&lt;path&gt;_ instead of the base path when creating a new log file. 
 
     _&lt;path&gt;_ can be a relative or absolute path. If it is
     a relative path, it is relative to the base directory.
 
-* **-l**|**--link**
+* **-l|--link**
 
     Maintain a link file (named _&lt;base-path&gt;_) to the active log file.
 
-* **-L**|**--backup-links**
+* **-L|--backup-links**
 
     Also maintain links to the backup log files (backup links are named
     _&lt;base-path&gt;.{B.001[.gz|.bz2],B.002[.gz|.bz2],...}_, most
     recent first)
 
-* **-H**|**--hardlink**
+* **-H|--hardlink**
 
     Create hard links instead of symbolic links.
 
     *Note:* when using hard links with a separate log path, the base and log paths
     must reside in the same file system.
 
-* **-e**|**--ignore-eol**
+* **-e|--ignore-eol**
 
     By default, managelogs ensures that log file rotation occurs on line boundaries, so that every log files contain entire lines. This option disables this
     buffering mechanism.
 
-* **-C**|**--rotate-cmd _&lt;path&gt;_**
+* **-C|--rotate-cmd _&lt;path&gt;_**
 
     Execute _&lt;path&gt;_ in background each time a rotation occurs.
 
     See 'ROTATE COMMAND' below for more info on this option.
 
-* **-x**|**--ignore-enospc**
+* **-x|--ignore-enospc**
 
     Ignore 'file system full' errors. This option causes managelogs
     to silently discard data when there is not enough free space to write it on
@@ -367,11 +367,11 @@ Although managelogs was primarily intended to be used with Apache, it can be
 used as a general purpose log managing program for a lot of other software. As
 these software generally don't support a piped logfile feature similar to
 Apache, an alternative is to connect them with managelogs through a named pipe
-(_aka_ fifo).
+(*aka* fifo).
 
 In order to connect to managelogs through a named pipe :
 
-* The pipe file must exist before both processes are started (_mkfifo_),   
+* The pipe file must exist before both processes are started (*mkfifo*),   
 
 * If the writer process is started before managelogs, its write operations to the pipe can block after a given amount of data. This is why it is generally recommended to start the reader process (managelogs) before the writer.
 
