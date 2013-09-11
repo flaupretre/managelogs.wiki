@@ -1,1 +1,5 @@
-Welcome to the managelogs wiki!
+- [Getting started (intro)](wiki/managelogs-intro)
+- [Installing managelogs](wiki/installing-managelogs)
+- [Using managelogs (man page)](wiki/managelogs-man)
+- [managelogs terms](wiki/managelogs-terms)
+- [managelogs FAQ](wiki/managelogs-faq)
