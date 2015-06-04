@@ -88,7 +88,7 @@ having to compile it on each of them.
 Here are the steps to follow :
 
 * Ensure the _rpm-build_ package is installed on your system
-* Download the source RPM package from the [Sourceforge download area](http://sourceforge.net/projects/managelogs/files/) (this is the file with the '.src.rpm' suffix),
+* Download the source RPM package from [Github](https://github.com/flaupretre/managelogs/releases/latest) (this is the file with the '.src.rpm' suffix),
 * cd to the directory where you downloaded the file and run:  
 
         rpmbuild --rebuild managelogs-*.src.rpm
@@ -111,8 +111,7 @@ on other hosts.
 
 ### Download
 
-Download the source package (the file ending in '.tar.gz') from the
-[Sourceforge download area](http://sourceforge.net/projects/managelogs/files/)
+Download the source package (the file ending in '.tar.gz') from [Github](https://github.com/flaupretre/managelogs/releases/latest)
 and extract it :
 
     gunzip <managelogs-xxx.tar.gz | tar xvpf -
